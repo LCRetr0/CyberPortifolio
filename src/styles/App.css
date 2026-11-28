@@ -1,0 +1,27 @@
+.main {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  scale: calc(var(--initial-scale) + var(--scale-multiplier) * var(--scale-offset-index));
+}
+
+
+.Screen-container {
+  width: 1800px;
+  height: 1200px;
+  min-height: 1000px;
+  background-color: #090909;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  border-radius: 8px;
+  border: 10px solid #1f1f1f;
+  box-shadow: inset 18px 0 24px -12px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+
