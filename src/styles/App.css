@@ -10,18 +10,50 @@
 
 
 .Screen-container {
-  width: 1800px;
-  height: 1200px;
+  width: 2300px;
+  height: 1300px;
   min-height: 1000px;
   background-color: #090909;
   display: flex;
   justify-content: center;
   align-items: center;
+  position:relative;
   flex-direction: column;
   border-radius: 8px;
-  border: 10px solid #1f1f1f;
+  border: 20px solid #1f1f1f;
   box-shadow: inset 18px 0 24px -12px rgba(0, 0, 0, 0.75);
   overflow: hidden;
 }
 
 
+.Screen-bg {
+  position: absolute;
+  inset: 0; 
+  background-image: url("/Cyberbackground.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+.Screen-container > :not(.Screen-bg) {
+  position: relative;
+  z-index: 1;
+}
+.Button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-top: auto;
+  margin-left: auto;
+  width: 100px;
+  height:30px;
+  border: 10px solid #ff0000;
+  left: 34.5%;
+  top: 0px;
+  bottom: 0;
+  cursor: pointer;
+}
