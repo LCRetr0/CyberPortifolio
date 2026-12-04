@@ -1,2 +1,4 @@
-Criar um terminal de entrada
-colocar um background inspirado em cyberpunk no windows 11
+Criar um terminal de entrada;
+Criar função de botão pra trocar cor caso ligado e tela on e off;
+criar funções;
+utilizar sistema de icons dentro do container do screen-container;
