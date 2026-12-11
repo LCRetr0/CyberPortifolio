@@ -69,3 +69,55 @@
   border-color: #00ff33;
   border-radius: 14px;
 }
+
+.Computer-screen-icons {
+  position: absolute !important;
+  top: 24px !important;
+  left: 24px !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.Icon-Container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  width: 150px;
+}
+
+.Icon-Container a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+}
+
+.Icon {
+  width: 200px;
+  height: 170px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.Icon-Label {
+  display: block;
+  font-size: 32px;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+}

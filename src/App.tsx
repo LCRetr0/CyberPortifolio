@@ -28,17 +28,39 @@ const [isScreenTurnedOn, setIsScreenTurnedOn] = useState(true);
 			{/* This is my div of the screen, i'll be comment the all code for help u, ok?*/}
       {!isScreenTurnedOn ? (
        <div className="Screen-container">
-       <div className="Screen-bg"/></div>
-            
-      ) : (<div className="computer-screen screen-off-effect" />)}
+       <div className="Screen-bg"/>
+          <div className="Computer-screen-icons">
+
+            <div className="Icon-Container">
+              <a href="https://github.com/LCRetr0/" target="_blank" rel="noopener noreferrer">
+                    <img src="/Icons/GitCyber.png" alt="GitHub Icon" className="Icon" />
+                  </a>
+                  <span className="Icon-Label">GitHub</span>
+            </div>
+
+            <div className="Icon-Container">
+             <a href="https://www.linkedin.com/in/lucas-silva-cerqueira-0b6b55268" target="_blank" rel="noopener noreferrer">
+                    <img src="/Icons/linkedinCyber.png" alt="LinkedIn Icon"className="Icon"/>
+                  </a>
+                  <span className="Icon-Label">Linkedin</span>
+            </div>
+
+            <div className="Icon-Container">  
+                <a href="https://instagram.com/lcretr0" target="_blank" rel="noopener noreferrer">
+                    <img src="/Icons/InstaCyber.png" alt="Instagram Icon" className="Icon" />
+                  </a>
+                  <span className="Icon-Label">Instagram</span>
+              </div>
+          </div>
 
 
 
-        <button
-          type="button"
-          className={`Button ${!isScreenTurnedOn ? "button-screen-off" : ""}`}
-          onClick={handleToggleScreen}
-        >
+
+       </div>):(<div className="computer-screen screen-off-effect" />)}
+
+
+
+        <button type="button" className={`Button ${!isScreenTurnedOn ? "button-screen-off" : ""}`} onClick={handleToggleScreen}>
           {isScreenTurnedOn}
         </button>
  

@@ -1,4 +1,3 @@
 Criar um terminal de entrada;
 criar funções;
-utilizar sistema de icons dentro do container do screen-container;
-posicionar botões dentro das classes;
+criar sistema pra exibir linguagens de programação que já utilizei/utilizo;
