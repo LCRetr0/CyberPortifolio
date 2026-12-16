@@ -52,9 +52,17 @@ const [isScreenTurnedOn, setIsScreenTurnedOn] = useState(true);
                   <span className="Icon-Label">Instagram</span>
               </div>
           </div>
+ 
+          <div className="Icon-Y-Container">
+            <div> <img src="/Icons/FolderCyber.png" alt="Folder Icon"className="Icon"/>
+            <span className="Icon-Label">Folder</span>
+            </div>
+            <div> <img src="/Icons/ComputerNoteCyber.png" alt="Computer Icon"className="Icon"/>
+            <span className="Icon-Label">ComputerNote</span>
+            </div>
+          </div>
 
-
-
+ 
 
        </div>):(<div className="computer-screen screen-off-effect" />)}
 
