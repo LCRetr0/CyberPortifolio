@@ -1,12 +1,15 @@
 import "./styles/App.css";
 import "./styles/index.css";
 import { useState } from "react";
+import PopUp from "./Components/PopupFolder/PopUpFolder";
+import { DEFAULT_LANGUAGES } from "./Components/PopupFolder/languages";
+
 
 export function App() {
 
  {/*Here i put the constants*/}
 const [isScreenTurnedOn, setIsScreenTurnedOn] = useState(true);
-
+const [isFolderOpen, setIsFolderOpen] = useState(false);
 
 
 
@@ -18,8 +21,13 @@ const [isScreenTurnedOn, setIsScreenTurnedOn] = useState(true);
   };
 
 
+ const handleOpenFolder = () => {
+    setIsFolderOpen(true);
+  };
 
-
+  const handleCloseFolder = () => {
+    setIsFolderOpen(false);
+  };
 
 
   return (
@@ -54,15 +62,26 @@ const [isScreenTurnedOn, setIsScreenTurnedOn] = useState(true);
           </div>
  
           <div className="Icon-Y-Container">
-            <div> <img src="/Icons/FolderCyber.png" alt="Folder Icon"className="Icon"/>
-            <span className="Icon-Label">Folder</span>
-            </div>
-            <div> <img src="/Icons/ComputerNoteCyber.png" alt="Computer Icon"className="Icon"/>
-            <span className="Icon-Label">ComputerNote</span>
-            </div>
-          </div>
+              <div onClick={handleOpenFolder} style={{ cursor: "pointer" }}>
+                <img src="/Icons/FolderCyber.png" alt="Folder Icon" className="Icon" />
+                <span className="Icon-Label">Folder</span>
+              </div>
 
- 
+              <div>
+                <img
+                  src="/Icons/ComputerNoteCyber.png"
+                  alt="Computer Icon"
+                  className="Icon"
+                />
+                <span className="Icon-Label">ComputerNote</span>
+              </div>
+              
+            </div>
+
+            {isFolderOpen && (
+              <PopUp title="Languagens & Tools" onClose={handleCloseFolder} timeToFill={10} maxDots={10} languages={DEFAULT_LANGUAGES} />
+            )}
+
 
        </div>):(<div className="computer-screen screen-off-effect" />)}
 

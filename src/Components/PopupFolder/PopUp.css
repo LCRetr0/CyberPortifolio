@@ -1,0 +1,147 @@
+.pop-up-screen-lock {
+	position: absolute; 
+	inset: 0;           
+	z-index: 999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: rgba(5, 10, 15, 0.72);
+	backdrop-filter: blur(2px);
+	overflow: hidden;
+}
+
+
+.pop-up-container {
+	width: min(92vw, 900px);
+    min-height: 460px;
+	background-color: #0d1b22;
+	border: 2px solid #00f0ff;
+	box-shadow:
+		0 0 18px rgba(0, 240, 255, 0.35),
+		inset 0 0 10px rgba(0, 240, 255, 0.12);
+	font-family: monospace, sans-serif;
+    font-size: 30px;
+	color: #e6fbff;
+}
+
+.pop-up-body {
+	display: flex;
+	flex-direction: column;
+}
+
+.pop-up-topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 10px;
+	background: linear-gradient(90deg, #0b3b4c 0%, #135d73 100%);
+	border-bottom: 2px solid #00f0ff;
+    cursor: grab;
+	touch-action: none;
+	user-select: none;
+}
+
+.pop-up-title {
+	font-size: 30px;
+	font-weight: bold;
+	letter-spacing: 0.5px;
+	color: #ffffff;
+}
+
+.pop-up-close-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 40px;
+	padding: 0;
+	background-color: #162a33;
+	border: 1px solid #00f0ff;
+	cursor: pointer;
+	transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.pop-up-close-icon:hover {
+	background-color: #ff2a6d;
+	border-color: #ff2a6d;
+	transform: scale(1.05);
+}
+
+.app-interface-top-bar-close-icon {
+	width: 14px;
+	height: 14px;
+	object-fit: contain;
+	display: block;
+}
+
+.pop-up-content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	padding: 20px 18px;
+	text-align: center;
+}
+
+.pop-up-message {
+	margin: 0;
+	font-size: 20px;
+	line-height: 1.4;
+	color: #b8f4ff;
+}
+
+.loading-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 380px;
+	width: 100%;
+	padding: 6px 8px;
+	background-color: #071015;
+	border: 1px solid rgba(0, 240, 255, 0.35);
+}
+
+.loading {
+	width: 12px;
+	height: 14px;
+	background-color: #00f0ff;
+	box-shadow: 0 0 8px rgba(0, 240, 255, 0.8);
+}
+
+.pop-up-button-container {
+	padding: 7px 20px;
+	font-family: monospace, sans-serif;
+	font-size: 30px;
+	font-weight: bold;
+	color: #061318;
+	background-color: #00f0ff;
+	border: 1px solid #8ef9ff;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pop-up-button-container:hover {
+	background-color: #ff2a6d;
+	border-color: #ff7aa5;
+	color: #ffffff;
+}
+
+.pop-up-topbar:active {
+	cursor: grabbing;
+}
+
+
+.badges-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: center;
+	margin: 16px 0;
+}
+
+.tech-badge {
+	display: block;
+	height: 48px; 
+	width: auto;
+}
