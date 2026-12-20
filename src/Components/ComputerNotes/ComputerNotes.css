@@ -1,0 +1,222 @@
+.computer-notes-backdrop,
+.computer-notes-build-overlay {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1500;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	padding: 40px;
+	box-sizing: border-box;
+	background-color: rgba(5, 10, 15, 0.72);
+	backdrop-filter: blur(2px);
+	font-family: monospace, sans-serif;
+	color: #e6fbff;
+}
+
+.computer-notes-build-header {
+	width: 1500px;
+	max-width: 82%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 14px 20px;
+	background-color: #0d1b22;
+	border: 2px solid #00f0ff;
+	font-size: 26px;
+	box-sizing: border-box;
+}
+
+.computer-notes-build-frame {
+	width: 1500px;
+	max-width: 82%;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	box-sizing: border-box;
+}
+
+.build-edge-row {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.build-middle-row {
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr) 56px;
+	gap: 10px;
+	min-height: 520px;
+}
+
+.build-edge-col {
+	display: grid;
+	grid-template-rows: repeat(5, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.build-dash {
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #00f0ff;
+	font-size: 28px;
+	font-weight: bold;
+	border: 1px dashed rgba(0, 240, 255, 0.18);
+	user-select: none;
+}
+
+.build-dash--active {
+	background-color: #0b2430;
+	border: 2px solid #00f0ff;
+}
+
+.build-inner-preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 2px dashed rgba(0, 240, 255, 0.35);
+	background-color: rgba(7, 16, 21, 0.8);
+	color: #7eeeff;
+	font-size: 32px;
+	letter-spacing: 2px;
+}
+
+.computer-notes-window {
+	width: 1500px;
+	max-width: 82%;
+	max-height: 86%;
+	display: flex;
+	flex-direction: column;
+	background-color: #0d1b22;
+	border: 3px solid #00f0ff;
+	box-shadow:
+		0 0 24px rgba(0, 240, 255, 0.35),
+		inset 0 0 12px rgba(0, 240, 255, 0.12);
+	font-family: monospace, sans-serif;
+	color: #e6fbff;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+.computer-notes-topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 14px 22px;
+	background: linear-gradient(90deg, #0b3b4c 0%, #135d73 100%);
+	border-bottom: 2px solid #00f0ff;
+}
+
+.computer-notes-title {
+	font-size: 34px;
+	font-weight: bold;
+	color: #ffffff;
+	white-space: nowrap;
+}
+
+.computer-notes-controls {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+}
+
+.computer-notes-btn {
+	padding: 8px 18px;
+	font-family: monospace, sans-serif;
+	font-size: 22px;
+	font-weight: bold;
+	color: #061318;
+	background-color: #00f0ff;
+	border: 1px solid #8ef9ff;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.computer-notes-btn:hover {
+	background-color: #ff2a6d;
+	border-color: #ff7aa5;
+	color: #ffffff;
+}
+
+.computer-notes-close {
+	min-width: 48px;
+	height: 44px;
+	padding: 0 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-family: monospace, sans-serif;
+	font-size: 24px;
+	font-weight: bold;
+	color: #061318;
+	background-color: #00f0ff;
+	border: 1px solid #8ef9ff;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.computer-notes-close:hover {
+	background-color: #ff2a6d;
+	border-color: #ff7aa5;
+	color: #ffffff;
+}
+
+.computer-notes-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+	grid-auto-rows: minmax(190px, auto);
+	gap: 18px;
+	padding: 24px;
+	background-color: #071015;
+	overflow-y: auto;
+}
+
+.notes-cell {
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	text-align: center;
+	border: 2px solid rgba(0, 240, 255, 0.35);
+	box-sizing: border-box;
+}
+
+.notes-cell--project {
+	background-color: #0e222c;
+	color: #e6fbff;
+	text-decoration: none;
+	transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.notes-cell--project:hover {
+	transform: translateY(-3px);
+	border-color: #00f0ff;
+}
+
+.project-name {
+	font-size: 26px;
+	font-weight: bold;
+	line-height: 1.25;
+}
+
+.project-badge {
+	max-width: 100%;
+	height: 44px;
+	object-fit: contain;
+}
+
+.project-repo-link {
+	font-size: 18px;
+	color: #00f0ff;
+}

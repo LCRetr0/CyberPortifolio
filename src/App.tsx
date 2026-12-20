@@ -3,15 +3,18 @@ import "./styles/index.css";
 import { useState } from "react";
 import PopUp from "./Components/PopupFolder/PopUpFolder";
 import { DEFAULT_LANGUAGES } from "./Components/PopupFolder/languages";
-
+import ComputerNotes, {
+	ComputerNotesBorderBuilder,
+} from "./Components/ComputerNotes/ComputerNotes";
+import { DEFAULT_PROJECTS } from "./Components/ComputerNotes/Projects";
 
 export function App() {
 
  {/*Here i put the constants*/}
 const [isScreenTurnedOn, setIsScreenTurnedOn] = useState(true);
 const [isFolderOpen, setIsFolderOpen] = useState(false);
-
-
+const [isNotesOpen, setIsNotesOpen] = useState(false);
+const [isBuildingNotes, setIsBuildingNotes] = useState(false);
 
 
 
@@ -22,14 +25,28 @@ const [isFolderOpen, setIsFolderOpen] = useState(false);
 
 
  const handleOpenFolder = () => {
+  	setIsNotesOpen(false);
     setIsFolderOpen(true);
   };
 
   const handleCloseFolder = () => {
     setIsFolderOpen(false);
   };
+  
+const handleOpenNotes = () => {
+		setIsNotesOpen(false);
+		setIsBuildingNotes(true);
+	};
 
+	const handleFinishBuildingNotes = () => {
+		setIsBuildingNotes(false);
+		setIsNotesOpen(true);
+	};
 
+	const handleCloseNotes = () => {
+		setIsBuildingNotes(false);
+		setIsNotesOpen(false);
+	};
   return (
      <div className="main" id="computer-main">
       <div style={{ width: "100vw", height: "100vh", display: "flex", justifyContent: "center", alignItems: "center", flexDirection: "column" }}>
@@ -67,20 +84,36 @@ const [isFolderOpen, setIsFolderOpen] = useState(false);
                 <span className="Icon-Label">Folder</span>
               </div>
 
-              <div>
-                <img
-                  src="/Icons/ComputerNoteCyber.png"
-                  alt="Computer Icon"
-                  className="Icon"
-                />
-                <span className="Icon-Label">ComputerNote</span>
-              </div>
+              <div onClick={handleOpenNotes} style={{ cursor: "pointer" }}>
+								<img
+									src="/Icons/ComputerNoteCyber.png"
+									alt="Computer Icon"
+									className="Icon"
+								/>
+								<span className="Icon-Label">ComputerNote</span>
+							</div>
               
             </div>
 
             {isFolderOpen && (
               <PopUp title="Languagens & Tools" onClose={handleCloseFolder} timeToFill={10} maxDots={10} languages={DEFAULT_LANGUAGES} />
             )}
+ 
+            {isBuildingNotes && (
+							<ComputerNotesBorderBuilder
+								durationMs={10_000}
+								onComplete={handleFinishBuildingNotes}
+								onCancel={handleCloseNotes}
+							/>
+						)}
+
+						{isNotesOpen && (
+							<ComputerNotes
+								title="ComputerNotes"
+								onClose={handleCloseNotes}
+								projects={DEFAULT_PROJECTS}
+							/>
+						)}
 
 
        </div>):(<div className="computer-screen screen-off-effect" />)}
