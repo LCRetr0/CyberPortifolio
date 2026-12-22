@@ -1,0 +1,205 @@
+.Notebook-icon {
+  position: absolute !important;
+  bottom: 28px !important;
+  right: 28px !important;
+  top: auto !important;
+  left: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.Notebook-icon .Icon {
+  width: 170px;
+  height: 150px;
+  object-fit: contain;
+  display: block;
+}
+
+.Notebook-icon:hover .Icon {
+   transform: scale(1.06);
+transition: transform 0.18s ease;
+}
+
+
+.Notebook-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2000 !important;
+  box-sizing: border-box !important;
+  padding: 64px 120px !important;
+  background: rgba(0, 0, 0, 0.58) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.Notebook-window {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 1960px !important;
+  height: 100% !important;
+  max-height: 1120px !important;
+  margin: 0 !important;
+  background: rgba(8, 8, 8, 0.78) !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Ubuntu Mono", "DejaVu Sans Mono", Consolas, monospace;
+}
+
+/* Header com título à esquerda e [X] na mesma linha à direita */
+.Notebook-header {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: 24px;
+  padding: 18px 28px 14px !important;
+  border-bottom: none !important;
+  flex-shrink: 0;
+}
+
+.Notebook-title {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.Notebook-subtitle {
+  font-size: 24px;
+  color: #d4d4d4;
+  margin-top: 6px;
+}
+
+.Notebook-close {
+  flex-shrink: 0;
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.Notebook-close:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Abas soltas, sem grade dura */
+.Notebook-tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 16px;
+  padding: 8px 28px 18px;
+  background: transparent !important;
+  border-bottom: none !important;
+  flex-shrink: 0;
+}
+
+.Notebook-tabs button {
+  flex: 0 0 auto;
+  background: transparent;
+  color: #cccccc;
+  border: none !important;
+  padding: 10px 22px;
+  font-family: inherit;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.Notebook-tabs button.is-active,
+.Notebook-tabs button:hover {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 700;
+}
+
+/* Área de leitura ampla e com scroll interno */
+.Notebook-content {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 28px 28px !important;
+  overflow-y: auto;
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+.Notebook-content p {
+  margin: 0 0 18px;
+  color: #e2e2e2;
+}
+
+.Notebook-content h3 {
+  margin: 24px 0 12px;
+  font-size: 34px;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 8px;
+}
+
+.Notebook-content h4 {
+  margin: 20px 0 10px;
+  font-size: 28px;
+  color: #d0d0d0;
+}
+
+.Notebook-content ul {
+  margin: 0 0 22px;
+  padding-left: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.Notebook-content li {
+  color: #f0f0f0;
+}
+
+.Notebook-meta {
+  margin-top: 20px;
+  padding: 16px 22px;
+  border-left: 4px solid #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 25px;
+}
+
+.Notebook-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.Notebook-stack-row {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: 12px;
+}
+
+.Notebook-stack-row dt {
+  color: #bdbdbd;
+  font-weight: 700;
+}
+
+.Notebook-stack-row dd {
+  margin: 0;
+  color: #f0f0f0;
+}

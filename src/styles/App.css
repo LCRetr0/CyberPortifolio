@@ -189,6 +189,26 @@
   cursor: pointer;
 }
 
+.User-switch-icon {
+  position: absolute !important;
+  bottom: 24px !important;
+  left: 24px !important;
+  top: auto !important;
+  right: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
 
 .Button.button-screen-off {
   border-color: #00ff33;
@@ -261,4 +281,47 @@
   gap: 30px; 
   width: auto;
   z-index: 1000;
+}
+
+
+.Icon-Container a,
+.Icon-Container button,
+.Icon-Y-Container > div,
+.User-switch-icon,
+.Notebook-icon {
+  position: relative;
+  padding: 12px;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.Icon-Container a:hover,
+.Icon-Container button:hover,
+.Icon-Y-Container > div:hover,
+.User-switch-icon:hover,
+.Notebook-icon:hover {
+
+  transform: translateY(-4px);
+}
+
+
+.Icon-Container a:hover .Icon-Label,
+.Icon-Container button:hover .Icon-Label,
+.Icon-Y-Container > div:hover .Icon-Label,
+.User-switch-icon:hover .Icon-Label,
+.Notebook-icon:hover .Icon-Label {
+  text-shadow: none;
+  font-weight: 700;
+}
+
+
+.Notebook-icon:hover .Icon {
+  transform: scale(1.06);
+  filter: none;
+}
+
+.Icon-Container a:hover .Icon,
+.Icon-Y-Container > div:hover .Icon,
+.User-switch-icon:hover .Icon {
+  transform: scale(1.05);
+  transition: transform 0.18s ease;
 }

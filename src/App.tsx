@@ -7,7 +7,19 @@ import ComputerNotes, {
 	ComputerNotesBorderBuilder,
 } from "./Components/ComputerNotes/ComputerNotes";
 import { DEFAULT_PROJECTS } from "./Components/ComputerNotes/Projects";
+import { BootTerminal } from "./Components/Terminal/BootTerminal";
+import { BioNotebookModal } from "./Components/BioNotebookModal/BioNotebookModal"; 
 
+const OPERATOR_STORAGE_KEY = "lcretr0_operator_name";
+
+
+function getSavedOperatorName(): string | null {
+	try {
+		return localStorage.getItem(OPERATOR_STORAGE_KEY);
+	} catch {
+		return null;
+	}
+}
 export function App() {
 
  {/*Here i put the constants*/}
@@ -15,14 +27,35 @@ const [isScreenTurnedOn, setIsScreenTurnedOn] = useState(true);
 const [isFolderOpen, setIsFolderOpen] = useState(false);
 const [isNotesOpen, setIsNotesOpen] = useState(false);
 const [isBuildingNotes, setIsBuildingNotes] = useState(false);
+const [isNotebookOpen, setIsNotebookOpen] = useState(false);
+
+//Terminal States
+const [savedName, setSavedName] = useState<string | null>(() => getSavedOperatorName());
+	const [activeUser, setActiveUser] = useState<string | null>(null);
+	const [isBooting, setIsBooting] = useState(true);
 
 
 
 {/*Here i put the functions*/}
   const handleToggleScreen = () => {
-    setIsScreenTurnedOn((prev) => !prev);
-  };
+		setIsScreenTurnedOn((prev) => {
+			const next = !prev;
+			if (!next) {
+				setIsBooting(true);
+				setIsFolderOpen(false);
+				setIsNotesOpen(false);
+				setIsBuildingNotes(false);
+        setIsNotebookOpen(false);
+			}
+			return next;
+		});
+	};
 
+const handleBootComplete = (name: string) => {
+		setActiveUser(name);
+		setSavedName(name);
+		setIsBooting(false);
+	};
 
  const handleOpenFolder = () => {
   	setIsNotesOpen(false);
@@ -54,6 +87,31 @@ const handleOpenNotes = () => {
       {!isScreenTurnedOn ? (
        <div className="Screen-container">
        <div className="Screen-bg"/>
+       {isBooting ? (
+							<BootTerminal
+								storageKey={OPERATOR_STORAGE_KEY}
+								initialUserName={savedName}
+								onComplete={handleBootComplete}
+							/>
+						) : (
+							<>
+								{activeUser && (
+	                   <button
+		               type="button"
+	               	className="User-switch-icon"
+	               	onClick={() => setIsBooting(true)}
+	                 	title={`OPERATOR: ${activeUser} — Trocar usuário`}
+	                aria-label="Trocar usuário">
+	               	<img
+			            src="/Icons/User.png"
+			             alt="Trocar usuário"
+			             className="Icon"/>
+		<span className="Icon-Label">{activeUser}</span>
+	</button>
+
+ 
+)}
+
           <div className="Computer-screen-icons">
 
             <div className="Icon-Container">
@@ -114,6 +172,26 @@ const handleOpenNotes = () => {
 								projects={DEFAULT_PROJECTS}
 							/>
 						)}
+
+            <button
+	          type="button"
+	           className="Notebook-icon"
+	onClick={() => setIsNotebookOpen(true)}
+	title="Biografia & Experiência"
+	aria-label="Abrir caderno de biografia e experiência"
+>
+	<img src="/Icons/Notebookcyber.png" alt="Caderno" className="Icon" />
+	<span className="Icon-Label">Notebook</span>
+</button>
+
+<BioNotebookModal
+	isOpen={isNotebookOpen}
+	onClose={() => setIsNotebookOpen(false)}
+/>
+
+							</>
+						)}
+
 
 
        </div>):(<div className="computer-screen screen-off-effect" />)}
