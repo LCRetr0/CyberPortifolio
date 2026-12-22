@@ -1,15 +1,18 @@
 import "./styles/App.css";
 import "./styles/index.css";
-import { useState } from "react";
-import PopUp from "./Components/PopupFolder/PopUpFolder";
+import { lazy, Suspense, useState } from "react";
 import { DEFAULT_LANGUAGES } from "./Components/PopupFolder/languages";
-import ComputerNotes, {
-	ComputerNotesBorderBuilder,
-} from "./Components/ComputerNotes/ComputerNotes";
+import { ComputerNotesBorderBuilder } from "./Components/ComputerNotes/ComputerNotes";
 import { DEFAULT_PROJECTS } from "./Components/ComputerNotes/Projects";
 import { BootTerminal } from "./Components/Terminal/BootTerminal";
-import { BioNotebookModal } from "./Components/BioNotebookModal/BioNotebookModal"; 
 
+const PopUp = lazy(() => import("./Components/PopupFolder/PopUpFolder"));
+const ComputerNotes = lazy(() => import("./Components/ComputerNotes/ComputerNotes"));
+const BioNotebookModal = lazy(() =>
+	import("./Components/BioNotebookModal/BioNotebookModal").then((m) => ({
+		default: m.BioNotebookModal,
+	}))
+);
 const OPERATOR_STORAGE_KEY = "lcretr0_operator_name";
 
 
@@ -154,7 +157,9 @@ const handleOpenNotes = () => {
             </div>
 
             {isFolderOpen && (
+              <Suspense fallback={null}>
               <PopUp title="Languagens & Tools" onClose={handleCloseFolder} timeToFill={10} maxDots={10} languages={DEFAULT_LANGUAGES} />
+            </Suspense>
             )}
  
             {isBuildingNotes && (
@@ -166,11 +171,13 @@ const handleOpenNotes = () => {
 						)}
 
 						{isNotesOpen && (
+              <Suspense fallback={null}>
 							<ComputerNotes
 								title="ComputerNotes"
 								onClose={handleCloseNotes}
 								projects={DEFAULT_PROJECTS}
-							/>
+                
+							/></Suspense>
 						)}
 
             <button
@@ -184,10 +191,10 @@ const handleOpenNotes = () => {
 	<span className="Icon-Label">Notebook</span>
 </button>
 
-<BioNotebookModal
+<Suspense fallback={null}><BioNotebookModal
 	isOpen={isNotebookOpen}
 	onClose={() => setIsNotebookOpen(false)}
-/>
+/></Suspense>
 
 							</>
 						)}
