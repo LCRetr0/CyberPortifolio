@@ -5,7 +5,6 @@ import { DEFAULT_LANGUAGES } from "./Components/PopupFolder/languages";
 import { ComputerNotesBorderBuilder } from "./Components/ComputerNotes/ComputerNotes";
 import { DEFAULT_PROJECTS } from "./Components/ComputerNotes/Projects";
 import { BootTerminal } from "./Components/Terminal/BootTerminal";
-import computerNoteIcon from "/Icons/ComputerNoteCyber.png";
 
 const PopUp = lazy(() => import("./Components/PopupFolder/PopUpFolder"));
 const ComputerNotes = lazy(() => import("./Components/ComputerNotes/ComputerNotes"));
@@ -148,9 +147,11 @@ const handleOpenNotes = () => {
 
               <div onClick={handleOpenNotes} style={{ cursor: "pointer" }}>
 								<img
-									src={computerNoteIcon}
+									src="/Icons/ComputerNoteCyber.png"
 									alt="Computer Icon"
 									className="Icon"
+									decoding="async"
+                                    fetchPriority="high"
 								/>
 								<span className="Icon-Label">ComputerNote</span>
 							</div>
