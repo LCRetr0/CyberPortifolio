@@ -1,3 +1,0 @@
-Criar um terminal de entrada;
-Criar Novas Funções;
-
