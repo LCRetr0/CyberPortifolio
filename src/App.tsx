@@ -147,7 +147,7 @@ const handleOpenNotes = () => {
 
               <div onClick={handleOpenNotes} style={{ cursor: "pointer" }}>
 								<img
-									src="/Icons/ComputerNoteCyber.png"
+									src="\Icons\ComputerNoteCyber.png"
 									alt="Computer Icon"
 									className="Icon"
 								/>
