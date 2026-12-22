@@ -5,7 +5,7 @@ import { DEFAULT_LANGUAGES } from "./Components/PopupFolder/languages";
 import { ComputerNotesBorderBuilder } from "./Components/ComputerNotes/ComputerNotes";
 import { DEFAULT_PROJECTS } from "./Components/ComputerNotes/Projects";
 import { BootTerminal } from "./Components/Terminal/BootTerminal";
-import computerNoteIcon from "./public/Icons/ComputerNoteCyber.png";
+import computerNoteIcon from "/public/Icons/ComputerNoteCyber.png";
 
 const PopUp = lazy(() => import("./Components/PopupFolder/PopUpFolder"));
 const ComputerNotes = lazy(() => import("./Components/ComputerNotes/ComputerNotes"));
