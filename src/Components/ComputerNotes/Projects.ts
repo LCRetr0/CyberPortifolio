@@ -28,5 +28,12 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
 		repoUrl: "https://github.com/LCRetr0/LibraryBoxTellers",
 		description: "Rate Books",
 	},
+	{
+		name: "GameDevPerguntas",
+		badgeSrc:
+			"https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E",
+		repoUrl: "https://github.com/LCRetr0/GameDevPerguntas",
+		description: "Dev Game",
+	},
 	
 ];
